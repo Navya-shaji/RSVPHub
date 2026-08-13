@@ -25,11 +25,14 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
   eventTime,
   setEventTime
 }) => {
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const dateVal = String(now.getDate()).padStart(2, '0');
+  const todayStr = `${year}-${month}-${dateVal}`;
+
   const selectedDate = eventTime ? eventTime.split('T')[0] : '';
   const isToday = selectedDate === todayStr;
-
-  const now = new Date();
   const currentTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   return (
