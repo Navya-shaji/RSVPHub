@@ -11,7 +11,8 @@ import NotificationPopup from '../components/NotificationPopup';
 import ConfirmPopup from '../components/ConfirmPopup';
 
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+const API_URL = rawApiUrl.endsWith('/') ? rawApiUrl.slice(0, -1) : rawApiUrl;
 
 interface User {
   id: number;
