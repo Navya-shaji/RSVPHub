@@ -73,15 +73,35 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Event Time *</label>
-            <input
-              type="datetime-local"
-              value={eventTime}
-              onChange={(e) => setEventTime(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-600 transition"
-              required
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Event Date *</label>
+              <input
+                type="date"
+                value={eventTime ? eventTime.split('T')[0] : ''}
+                onChange={(e) => {
+                  const date = e.target.value;
+                  const time = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '12:00';
+                  setEventTime(date ? `${date}T${time}` : '');
+                }}
+                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-indigo-600 transition font-medium"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Event Time *</label>
+              <input
+                type="time"
+                value={eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : ''}
+                onChange={(e) => {
+                  const time = e.target.value;
+                  const date = eventTime ? eventTime.split('T')[0] : new Date().toISOString().split('T')[0];
+                  setEventTime(date ? `${date}T${time}` : '');
+                }}
+                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-indigo-600 transition font-medium"
+                required
+              />
+            </div>
           </div>
 
           <div className="flex justify-end gap-3 mt-4">
