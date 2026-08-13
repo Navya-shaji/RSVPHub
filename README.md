@@ -25,9 +25,9 @@ No manual `npm install`, database migration, or seeding steps are required!
 
 The database is pre-populated with the following testing accounts (all accounts use the password `password123`):
 
-*   **Alice**: `alice@example.com`
-*   **Bob**: `bob@example.com`
-*   **Carol**: `carol@example.com`
+*   **Navya**: `navya@example.com`
+*   **Amal**: `amal@example.com`
+*   **Abhishek**: `abhishek@example.com`
 
 ---
 

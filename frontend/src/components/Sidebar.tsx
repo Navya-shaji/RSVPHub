@@ -65,29 +65,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </form>
 
-          {}
           <div className="mt-8 pt-6 border-t border-slate-100">
             <span className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Quick Testing Accounts</span>
             <div className="flex flex-col gap-2">
               <button
-                onClick={() => onQuickLogin('alice@example.com')}
+                onClick={() => onQuickLogin('navya@example.com')}
                 className="w-full text-left bg-slate-50 hover:bg-slate-100 text-xs px-3.5 py-2.5 border border-slate-200 rounded-xl transition flex justify-between items-center text-slate-700"
               >
-                <span>Alice (Creator/RSVP)</span>
+                <span>Navya (Creator/RSVP)</span>
                 <span className="text-[10px] bg-white text-slate-600 px-2 py-0.5 rounded-full border border-slate-300">Load</span>
               </button>
               <button
-                onClick={() => onQuickLogin('bob@example.com')}
+                onClick={() => onQuickLogin('amal@example.com')}
                 className="w-full text-left bg-slate-50 hover:bg-slate-100 text-xs px-3.5 py-2.5 border border-slate-200 rounded-xl transition flex justify-between items-center text-slate-700"
               >
-                <span>Bob (Creator/RSVP)</span>
+                <span>Amal (Creator/RSVP)</span>
                 <span className="text-[10px] bg-white text-slate-600 px-2 py-0.5 rounded-full border border-slate-300">Load</span>
               </button>
               <button
-                onClick={() => onQuickLogin('carol@example.com')}
+                onClick={() => onQuickLogin('abhishek@example.com')}
                 className="w-full text-left bg-slate-50 hover:bg-slate-100 text-xs px-3.5 py-2.5 border border-slate-200 rounded-xl transition flex justify-between items-center text-slate-700"
               >
-                <span>Carol (Creator/RSVP)</span>
+                <span>Abhishek (Creator/RSVP)</span>
                 <span className="text-[10px] bg-white text-slate-600 px-2 py-0.5 rounded-full border border-slate-300">Load</span>
               </button>
             </div>

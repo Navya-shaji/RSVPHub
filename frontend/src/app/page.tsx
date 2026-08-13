@@ -7,6 +7,7 @@ import EventCard from '../components/EventCard';
 import CreateEventModal from '../components/CreateEventModal';
 import EditEventModal from '../components/EditEventModal';
 import AttendeesModal from '../components/AttendeesModal';
+import NotificationPopup from '../components/NotificationPopup';
 
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
@@ -95,12 +96,10 @@ export default function Home() {
   
   const triggerError = (msg: string) => {
     setErrorMsg(msg);
-    setTimeout(() => setErrorMsg(null), 5000);
   };
 
   const triggerSuccess = (msg: string) => {
     setSuccessMsg(msg);
-    setTimeout(() => setSuccessMsg(null), 5000);
   };
 
   
@@ -157,6 +156,7 @@ export default function Home() {
 
   
   const handleLogout = () => {
+    if (!confirm('Are you sure you want to log out?')) return;
     setUser(null);
     setToken(null);
     localStorage.removeItem('token');
@@ -336,24 +336,21 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
-      
-      {}
+      {/* Pop-up Notifications */}
       {errorMsg && (
-        <div className="fixed top-4 right-4 z-50 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg shadow-xl max-w-sm transition-all duration-300">
-          <div className="flex items-center">
-            <span className="font-semibold mr-2">Error:</span>
-            <span>{errorMsg}</span>
-          </div>
-        </div>
+        <NotificationPopup
+          type="error"
+          message={errorMsg}
+          onClose={() => setErrorMsg(null)}
+        />
       )}
       
       {successMsg && (
-        <div className="fixed top-4 right-4 z-50 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg shadow-xl max-w-sm transition-all duration-300">
-          <div className="flex items-center">
-            <span className="font-semibold mr-2">Success:</span>
-            <span>{successMsg}</span>
-          </div>
-        </div>
+        <NotificationPopup
+          type="success"
+          message={successMsg}
+          onClose={() => setSuccessMsg(null)}
+        />
       )}
 
       {}

@@ -6,9 +6,9 @@ async function seed() {
   console.log('Seeding initial users...');
   
   const usersToSeed = [
-    { name: 'Alice', email: 'alice@example.com', password: 'password123' },
-    { name: 'Bob', email: 'bob@example.com', password: 'password123' },
-    { name: 'Carol', email: 'carol@example.com', password: 'password123' }
+    { name: 'Navya', email: 'navya@example.com', password: 'password123' },
+    { name: 'Amal', email: 'amal@example.com', password: 'password123' },
+    { name: 'Abhishek', email: 'abhishek@example.com', password: 'password123' }
   ];
 
   try {
