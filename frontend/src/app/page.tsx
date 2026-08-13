@@ -8,6 +8,7 @@ import CreateEventModal from '../components/CreateEventModal';
 import EditEventModal from '../components/EditEventModal';
 import AttendeesModal from '../components/AttendeesModal';
 import NotificationPopup from '../components/NotificationPopup';
+import ConfirmPopup from '../components/ConfirmPopup';
 
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
@@ -74,9 +75,18 @@ export default function Home() {
   const [editLoc, setEditLoc] = useState('');
   const [editTime, setEditTime] = useState('');
 
-  
+  // Notification States
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  // Confirmation States
+  const [confirmMsg, setConfirmMsg] = useState<string | null>(null);
+  const [confirmAction, setConfirmAction] = useState<(() => void) | null>(null);
+
+  const triggerConfirm = (msg: string, action: () => void) => {
+    setConfirmMsg(msg);
+    setConfirmAction(() => action);
+  };
 
   
   useEffect(() => {
@@ -156,12 +166,15 @@ export default function Home() {
 
   
   const handleLogout = () => {
-    if (!confirm('Are you sure you want to log out?')) return;
-    setUser(null);
-    setToken(null);
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    triggerSuccess('Logged out successfully');
+    triggerConfirm('Are you sure you want to log out?', () => {
+      setUser(null);
+      setToken(null);
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      triggerSuccess('Logged out successfully');
+      setConfirmMsg(null);
+      setConfirmAction(null);
+    });
   };
 
   
@@ -263,27 +276,31 @@ export default function Home() {
   };
 
   
-  const handleDeleteEvent = async (eventId: number) => {
-    if (!confirm('Are you sure you want to delete this event?')) return;
+  const handleDeleteEvent = (eventId: number) => {
+    triggerConfirm('Are you sure you want to delete this event?', async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/events/${eventId}`, {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
 
-    try {
-      const response = await fetch(`${API_URL}/api/events/${eventId}`, {
-        method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
+        if (!response.ok) {
+          const data = await response.json();
+          throw new Error(data.message || 'Failed to delete event');
         }
-      });
 
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.message || 'Failed to delete event');
+        triggerSuccess('Event deleted successfully.');
+        fetchEvents();
+        setConfirmMsg(null);
+        setConfirmAction(null);
+      } catch (err: any) {
+        triggerError(err.message || 'Error deleting event');
+        setConfirmMsg(null);
+        setConfirmAction(null);
       }
-
-      triggerSuccess('Event deleted successfully.');
-      fetchEvents();
-    } catch (err: any) {
-      triggerError(err.message || 'Error deleting event');
-    }
+    });
   };
 
   
@@ -466,6 +483,17 @@ export default function Home() {
           onClose={() => setShowAttendeesModal(false)}
           event={selectedEvent}
           attendees={attendees}
+        />
+      )}
+
+      {confirmMsg !== null && confirmAction !== null && (
+        <ConfirmPopup
+          message={confirmMsg}
+          onConfirm={confirmAction}
+          onCancel={() => {
+            setConfirmMsg(null);
+            setConfirmAction(null);
+          }}
         />
       )}
 
