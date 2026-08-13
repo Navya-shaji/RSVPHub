@@ -501,9 +501,6 @@ export default function Home() {
       <footer className="border-t border-slate-200 py-8 bg-white text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p>&copy; {new Date().getFullYear()} RSVPHub. All rights reserved.</p>
-          <div className="flex justify-center gap-4 text-slate-600">
-            <span>Built with Next.js, Express, and MySQL</span>
-          </div>
         </div>
       </footer>
     </div>

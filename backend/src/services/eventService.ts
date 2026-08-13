@@ -60,6 +60,14 @@ const eventService = {
       throw new ValidationError('Title, location, and event time are required');
     }
 
+    const eventTime = new Date(data.event_time);
+    if (isNaN(eventTime.getTime())) {
+      throw new ValidationError('Invalid event time format');
+    }
+    if (eventTime.getTime() < Date.now() - 60000) {
+      throw new ValidationError('Event time cannot be in the past');
+    }
+
     return eventRepository.create({
       title: data.title,
       description: data.description || null,
@@ -79,6 +87,16 @@ const eventService = {
     
     if (event.created_by !== userId) {
       throw new ForbiddenError('You are not authorized to update this event');
+    }
+
+    if (data.event_time !== undefined) {
+      const eventTime = new Date(data.event_time);
+      if (isNaN(eventTime.getTime())) {
+        throw new ValidationError('Invalid event time format');
+      }
+      if (eventTime.getTime() < Date.now() - 60000) {
+        throw new ValidationError('Event time cannot be in the past');
+      }
     }
 
     

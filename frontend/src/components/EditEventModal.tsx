@@ -25,6 +25,13 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
   eventTime,
   setEventTime
 }) => {
+  const todayStr = new Date().toISOString().split('T')[0];
+  const selectedDate = eventTime ? eventTime.split('T')[0] : '';
+  const isToday = selectedDate === todayStr;
+
+  const now = new Date();
+  const currentTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 shadow-2xl animate-in zoom-in-95 duration-200">
@@ -75,6 +82,7 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Event Date *</label>
               <input
                 type="date"
+                min={todayStr}
                 value={eventTime ? eventTime.split('T')[0] : ''}
                 onChange={(e) => {
                   const date = e.target.value;
@@ -89,6 +97,7 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Event Time *</label>
               <input
                 type="time"
+                min={isToday ? currentTimeStr : undefined}
                 value={eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : ''}
                 onChange={(e) => {
                   const time = e.target.value;
