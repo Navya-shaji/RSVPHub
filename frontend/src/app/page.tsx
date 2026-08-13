@@ -139,6 +139,17 @@ export default function Home() {
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(loginEmail)) {
+      triggerError('Please enter a valid email address');
+      return;
+    }
+
+    if (loginPassword.length < 6) {
+      triggerError('Password must be at least 6 characters long');
+      return;
+    }
+
     try {
       const response = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
@@ -187,8 +198,34 @@ export default function Home() {
   
   const handleCreateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!createTitle || !createLoc || !createTime) {
+    if (!createTitle.trim() || !createLoc.trim() || !createTime) {
       triggerError('Title, Location, and Event Time are required');
+      return;
+    }
+
+    if (createTitle.trim().length < 3) {
+      triggerError('Title must be at least 3 characters long');
+      return;
+    }
+
+    if (createLoc.trim().length < 3) {
+      triggerError('Location must be at least 3 characters long');
+      return;
+    }
+
+    if (createDesc && createDesc.length > 500) {
+      triggerError('Description cannot exceed 500 characters');
+      return;
+    }
+
+    const createDateVal = new Date(createTime);
+    if (isNaN(createDateVal.getTime())) {
+      triggerError('Invalid event date/time');
+      return;
+    }
+
+    if (createDateVal.getTime() < Date.now() - 60000) {
+      triggerError('Event time cannot be in the past');
       return;
     }
 
@@ -246,6 +283,37 @@ export default function Home() {
   const handleUpdateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedEvent) return;
+
+    if (!editTitle.trim() || !editLoc.trim() || !editTime) {
+      triggerError('Title, Location, and Event Time are required');
+      return;
+    }
+
+    if (editTitle.trim().length < 3) {
+      triggerError('Title must be at least 3 characters long');
+      return;
+    }
+
+    if (editLoc.trim().length < 3) {
+      triggerError('Location must be at least 3 characters long');
+      return;
+    }
+
+    if (editDesc && editDesc.length > 500) {
+      triggerError('Description cannot exceed 500 characters');
+      return;
+    }
+
+    const editDateVal = new Date(editTime);
+    if (isNaN(editDateVal.getTime())) {
+      triggerError('Invalid event date/time');
+      return;
+    }
+
+    if (editDateVal.getTime() < Date.now() - 60000) {
+      triggerError('Event time cannot be in the past');
+      return;
+    }
 
     try {
       const response = await fetch(`${API_URL}/api/events/${selectedEvent.id}`, {
