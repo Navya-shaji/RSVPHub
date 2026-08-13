@@ -146,7 +146,7 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
                 value={eventTime ? eventTime.split('T')[0] : ''}
                 onChange={(e) => {
                   const date = e.target.value;
-                  const time = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '12:00';
+                  const time = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '';
                   setEventTime(date ? `${date}T${time}` : '');
                 }}
                 className={`w-full bg-white border-2 ${errors.date ? 'border-red-500' : 'border-black'} rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium`}
@@ -163,8 +163,8 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
                 value={eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : ''}
                 onChange={(e) => {
                   const time = e.target.value;
-                  const date = eventTime ? eventTime.split('T')[0] : new Date().toISOString().split('T')[0];
-                  setEventTime(date ? `${date}T${time}` : '');
+                  const date = eventTime ? eventTime.split('T')[0] : '';
+                  setEventTime(date ? `${date}T${time}` : `T${time}`);
                 }}
                 className={`w-full bg-white border-2 ${errors.time ? 'border-red-500' : 'border-black'} rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium`}
               />

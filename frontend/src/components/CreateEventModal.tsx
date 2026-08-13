@@ -27,11 +27,14 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
 }) => {
   const [errors, setErrors] = React.useState<Record<string, string>>({});
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const dateVal = String(now.getDate()).padStart(2, '0');
+  const todayStr = `${year}-${month}-${dateVal}`;
+
   const selectedDate = eventTime ? eventTime.split('T')[0] : '';
   const isToday = selectedDate === todayStr;
-
-  const now = new Date();
   const currentTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -146,7 +149,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 value={eventTime ? eventTime.split('T')[0] : ''}
                 onChange={(e) => {
                   const date = e.target.value;
-                  const time = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '12:00';
+                  const time = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '';
                   setEventTime(date ? `${date}T${time}` : '');
                 }}
                 className={`w-full bg-white border-2 ${errors.date ? 'border-red-500' : 'border-black'} rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium`}
@@ -163,8 +166,8 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 value={eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : ''}
                 onChange={(e) => {
                   const time = e.target.value;
-                  const date = eventTime ? eventTime.split('T')[0] : new Date().toISOString().split('T')[0];
-                  setEventTime(date ? `${date}T${time}` : '');
+                  const date = eventTime ? eventTime.split('T')[0] : '';
+                  setEventTime(date ? `${date}T${time}` : `T${time}`);
                 }}
                 className={`w-full bg-white border-2 ${errors.time ? 'border-red-500' : 'border-black'} rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium`}
               />
