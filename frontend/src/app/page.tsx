@@ -4,11 +4,13 @@ import React, { useState, useEffect } from 'react';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
 import EventCard from '../components/EventCard';
-import CreateEventModal from '../components/CreateEventModal';
-import EditEventModal from '../components/EditEventModal';
-import AttendeesModal from '../components/AttendeesModal';
-import NotificationPopup from '../components/NotificationPopup';
-import ConfirmPopup from '../components/ConfirmPopup';
+import dynamic from 'next/dynamic';
+
+const CreateEventModal = dynamic(() => import('../components/CreateEventModal'), { ssr: false });
+const EditEventModal = dynamic(() => import('../components/EditEventModal'), { ssr: false });
+const AttendeesModal = dynamic(() => import('../components/AttendeesModal'), { ssr: false });
+const NotificationPopup = dynamic(() => import('../components/NotificationPopup'), { ssr: false });
+const ConfirmPopup = dynamic(() => import('../components/ConfirmPopup'), { ssr: false });
 
 
 const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
@@ -198,8 +200,27 @@ export default function Home() {
   
   const handleCreateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!createTitle.trim() || !createLoc.trim() || !createTime) {
-      triggerError('Title, Location, and Event Time are required');
+
+    const date = createTime ? createTime.split('T')[0] : '';
+    const time = createTime && createTime.includes('T') ? createTime.split('T')[1] : '';
+
+    if (!createTitle.trim()) {
+      triggerError('Title is required');
+      return;
+    }
+
+    if (!createLoc.trim()) {
+      triggerError('Location is required');
+      return;
+    }
+
+    if (!date) {
+      triggerError('Event Date is required');
+      return;
+    }
+
+    if (!time) {
+      triggerError('Event Time is required');
       return;
     }
 
@@ -284,8 +305,26 @@ export default function Home() {
     e.preventDefault();
     if (!selectedEvent) return;
 
-    if (!editTitle.trim() || !editLoc.trim() || !editTime) {
-      triggerError('Title, Location, and Event Time are required');
+    const date = editTime ? editTime.split('T')[0] : '';
+    const time = editTime && editTime.includes('T') ? editTime.split('T')[1] : '';
+
+    if (!editTitle.trim()) {
+      triggerError('Title is required');
+      return;
+    }
+
+    if (!editLoc.trim()) {
+      triggerError('Location is required');
+      return;
+    }
+
+    if (!date) {
+      triggerError('Event Date is required');
+      return;
+    }
+
+    if (!time) {
+      triggerError('Event Time is required');
       return;
     }
 
