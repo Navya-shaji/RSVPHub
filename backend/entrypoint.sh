@@ -6,11 +6,13 @@ echo "Waiting for database to be ready..."
 node -e "
 const mysql = require('mysql2/promise');
 async function check() {
+  const isTiDB = (process.env.DB_HOST || '').includes('tidbcloud.com');
   const config = {
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT || '3306', 10),
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || ''
+    password: process.env.DB_PASSWORD || '',
+    ssl: isTiDB ? { minVersion: 'TLSv1.2' } : undefined
   };
   
   while (true) {
