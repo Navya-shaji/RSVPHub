@@ -27,6 +27,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onQuickLogin,
   onOpenCreateModal
 }) => {
+  const [errors, setErrors] = React.useState<Record<string, string>>({});
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newErrors: Record<string, string> = {};
+
+    if (!loginEmail.trim()) {
+      newErrors.email = 'Email is required';
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(loginEmail)) {
+        newErrors.email = 'Please enter a valid email address';
+      }
+    }
+
+    if (!loginPassword) {
+      newErrors.password = 'Password is required';
+    } else if (loginPassword.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters long';
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setErrors({});
+    onLogin(e);
+  };
+
   return (
     <div className="w-full lg:w-80 shrink-0 flex flex-col gap-6">
       {!user ? (
@@ -34,7 +64,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <h2 className="text-lg font-bold mb-1 text-slate-900">Sign In</h2>
           <p className="text-xs text-slate-500 mb-6">Enter credentials or choose a quick user account.</p>
 
-          <form onSubmit={onLogin} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Email</label>
               <input
@@ -42,8 +72,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 placeholder="user@example.com"
-                className="w-full bg-white border border-slate-350 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
+                className={`w-full bg-white border ${errors.email ? 'border-red-500' : 'border-slate-350'} rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition`}
               />
+              {errors.email && (
+                <span className="text-red-500 text-xs mt-1 block font-medium">{errors.email}</span>
+              )}
             </div>
 
             <div>
@@ -53,8 +86,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-white border border-slate-350 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
+                className={`w-full bg-white border ${errors.password ? 'border-red-500' : 'border-slate-350'} rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition`}
               />
+              {errors.password && (
+                <span className="text-red-500 text-xs mt-1 block font-medium">{errors.password}</span>
+              )}
             </div>
 
             <button

@@ -25,6 +25,8 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
   eventTime,
   setEventTime
 }) => {
+  const [errors, setErrors] = React.useState<Record<string, string>>({});
+
   const now = new Date();
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -34,6 +36,54 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
   const selectedDate = eventTime ? eventTime.split('T')[0] : '';
   const isToday = selectedDate === todayStr;
   const currentTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newErrors: Record<string, string> = {};
+
+    if (!title.trim()) {
+      newErrors.title = 'Title is required';
+    } else if (title.trim().length < 3) {
+      newErrors.title = 'Title must be at least 3 characters long';
+    }
+
+    if (!location.trim()) {
+      newErrors.location = 'Location is required';
+    } else if (location.trim().length < 3) {
+      newErrors.location = 'Location must be at least 3 characters long';
+    }
+
+    if (description && description.length > 500) {
+      newErrors.description = 'Description cannot exceed 500 characters';
+    }
+
+    const datePart = eventTime ? eventTime.split('T')[0] : '';
+    const timePart = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '';
+
+    if (!datePart) {
+      newErrors.date = 'Event Date is required';
+    }
+    if (!timePart) {
+      newErrors.time = 'Event Time is required';
+    }
+
+    if (datePart && timePart) {
+      const selectedDateTime = new Date(`${datePart}T${timePart}`);
+      if (isNaN(selectedDateTime.getTime())) {
+        newErrors.date = 'Invalid date/time format';
+      } else if (selectedDateTime.getTime() < Date.now() - 60000) {
+        newErrors.time = 'Event time cannot be in the past';
+      }
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setErrors({});
+    onSubmit(e);
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
@@ -47,15 +97,18 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
           </button>
         </div>
 
-        <form onSubmit={onSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Title *</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
+              className={`w-full bg-white border ${errors.title ? 'border-red-500' : 'border-slate-300'} rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition`}
             />
+            {errors.title && (
+              <span className="text-red-500 text-xs mt-1 block font-medium">{errors.title}</span>
+            )}
           </div>
 
           <div>
@@ -64,8 +117,11 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
+              className={`w-full bg-white border ${errors.description ? 'border-red-500' : 'border-slate-300'} rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition`}
             />
+            {errors.description && (
+              <span className="text-red-500 text-xs mt-1 block font-medium">{errors.description}</span>
+            )}
           </div>
 
           <div>
@@ -74,8 +130,11 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
+              className={`w-full bg-white border ${errors.location ? 'border-red-500' : 'border-slate-300'} rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition`}
             />
+            {errors.location && (
+              <span className="text-red-500 text-xs mt-1 block font-medium">{errors.location}</span>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -90,8 +149,11 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
                   const time = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '12:00';
                   setEventTime(date ? `${date}T${time}` : '');
                 }}
-                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium"
+                className={`w-full bg-white border-2 ${errors.date ? 'border-red-500' : 'border-black'} rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium`}
               />
+              {errors.date && (
+                <span className="text-red-500 text-xs mt-1 block font-medium">{errors.date}</span>
+              )}
             </div>
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Event Time *</label>
@@ -104,8 +166,11 @@ export const EditEventModal: React.FC<EditEventModalProps> = ({
                   const date = eventTime ? eventTime.split('T')[0] : new Date().toISOString().split('T')[0];
                   setEventTime(date ? `${date}T${time}` : '');
                 }}
-                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium"
+                className={`w-full bg-white border-2 ${errors.time ? 'border-red-500' : 'border-black'} rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium`}
               />
+              {errors.time && (
+                <span className="text-red-500 text-xs mt-1 block font-medium">{errors.time}</span>
+              )}
             </div>
           </div>
 
