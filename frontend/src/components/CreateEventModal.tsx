@@ -26,11 +26,11 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
   setEventTime
 }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-white">Host Meetup Event</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-white transition">
+          <h2 className="text-xl font-bold text-slate-900">Host Meetup Event</h2>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 transition">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -39,43 +39,43 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
 
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Title *</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Title *</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Node.js Hackathon"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-600 transition"
+              className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Description</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Tell people what the event is about..."
               rows={3}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-600 transition"
+              className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Location *</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Location *</label>
             <input
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Innovation Hub Room C"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-600 transition"
+              className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-black transition"
               required
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Event Date *</label>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Event Date *</label>
               <input
                 type="date"
                 value={eventTime ? eventTime.split('T')[0] : ''}
@@ -84,12 +84,12 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                   const time = eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : '12:00';
                   setEventTime(date ? `${date}T${time}` : '');
                 }}
-                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-indigo-600 transition font-medium"
+                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Event Time *</label>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Event Time *</label>
               <input
                 type="time"
                 value={eventTime && eventTime.includes('T') ? eventTime.split('T')[1] : ''}
@@ -98,7 +98,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                   const date = eventTime ? eventTime.split('T')[0] : new Date().toISOString().split('T')[0];
                   setEventTime(date ? `${date}T${time}` : '');
                 }}
-                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-indigo-600 transition font-medium"
+                className="w-full bg-white border-2 border-black rounded-xl px-3.5 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-black transition font-medium"
                 required
               />
             </div>
@@ -108,13 +108,13 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-800 text-slate-350 hover:bg-slate-800 hover:text-white rounded-xl text-sm font-semibold transition"
+              className="px-4 py-2.5 border border-slate-200 text-slate-650 hover:bg-slate-50 hover:text-black rounded-xl text-sm font-semibold transition"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition"
+              className="px-5 py-2.5 bg-black hover:bg-slate-900 text-white rounded-xl text-sm font-semibold transition shadow-sm"
             >
               Create Event
             </button>

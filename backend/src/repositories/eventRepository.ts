@@ -5,12 +5,7 @@ import { RowDataPacket, ResultSetHeader } from 'mysql2';
 interface EventWithCreatorRow extends RowDataPacket, EventWithCreator {}
 
 const eventRepository = {
-  /**
-   * Find all events, optionally filtered by a search query.
-   * Joins with users to get creator_name and orders by event_time.
-   * @param filter 
-   * @returns 
-   */
+  
   async findAll({ search }: { search?: string } = {}): Promise<EventWithCreator[]> {
     let sql = `
       SELECT 
@@ -40,12 +35,7 @@ const eventRepository = {
     return rows;
   },
 
-  /**
-   * Find a single event by its ID.
-   * Joins with users to get creator_name.
-   * @param id 
-   * @returns 
-   */
+  
   async findById(id: number): Promise<EventWithCreator | null> {
     const [rows] = await db.query<EventWithCreatorRow[]>(
       `SELECT 
@@ -66,11 +56,7 @@ const eventRepository = {
     return rows[0] || null;
   },
 
-  /**
-   * Create a new event.
-   * @param eventData 
-   * @returns 
-   */
+  
   async create({ title, description, location, event_time, created_by }: CreateEventInput): Promise<EventWithCreator | null> {
     const [result] = await db.query<ResultSetHeader>(
       'INSERT INTO events (title, description, location, event_time, created_by) VALUES (?, ?, ?, ?, ?)',
@@ -79,12 +65,7 @@ const eventRepository = {
     return this.findById(result.insertId);
   },
 
-  /**
-   * Update an existing event by ID.
-   * @param id 
-   * @param eventData 
-   * @returns 
-   */
+  
   async update(id: number, { title, description, location, event_time }: UpdateEventInput): Promise<EventWithCreator | null> {
     await db.query<ResultSetHeader>(
       'UPDATE events SET title = ?, description = ?, location = ?, event_time = ? WHERE id = ?',
@@ -93,11 +74,7 @@ const eventRepository = {
     return this.findById(id);
   },
 
-  /**
-   * Remove an event by ID.
-   * @param id 
-   * @returns 
-   */
+  
   async remove(id: number): Promise<boolean> {
     const [result] = await db.query<ResultSetHeader>('DELETE FROM events WHERE id = ?', [id]);
     return result.affectedRows > 0;

@@ -8,10 +8,7 @@ export interface AuthenticatedRequest extends Request {
   };
 }
 
-/**
- * Middleware to authenticate requests using JWT Bearer tokens.
- * Attaches the authenticated user payload { id, email } to req.user.
- */
+
 export function authenticate(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
 
@@ -19,7 +16,7 @@ export function authenticate(req: AuthenticatedRequest, res: Response, next: Nex
     return res.status(401).json({ message: 'Authentication token missing or malformed' });
   }
 
-  const token = authHeader.substring(7); // Get the token after "Bearer "
+  const token = authHeader.substring(7); 
 
   try {
     const decoded = authService.verifyToken(token);

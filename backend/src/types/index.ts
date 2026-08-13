@@ -63,5 +63,5 @@ export interface RSVP {
 }
 
 export interface RSVPWithUser extends RSVP {
-  name: string; // The joined user's name
+  name: string; 
 }

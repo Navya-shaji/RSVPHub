@@ -15,7 +15,7 @@ async function seed() {
     const saltRounds = 10;
 
     for (const user of usersToSeed) {
-      // Check if user already exists
+      
       const [rows] = await pool.query<RowDataPacket[]>(
         'SELECT id FROM users WHERE email = ?',
         [user.email]
@@ -26,7 +26,7 @@ async function seed() {
         continue;
       }
 
-      // Hash password and insert
+      
       const passwordHash = await bcrypt.hash(user.password, saltRounds);
       await pool.query<ResultSetHeader>(
         'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
